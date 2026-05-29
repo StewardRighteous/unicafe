@@ -4,7 +4,7 @@ const Button = ({ onClick, text }) => (
   <button onClick={onClick}> {text}</button>
 );
 
-const Display = ({ feedbackType, value }) => (
+const StatisticLine = ({ feedbackType, value }) => (
   <p>
     {feedbackType} {value}
   </p>
@@ -23,12 +23,15 @@ const Statistics = ({ feedBack }) => {
   return (
     <div>
       <h1>Statistics</h1>
-      <Display feedbackType={"Good"} value={feedBack.good} />
-      <Display feedbackType={"Bad"} value={feedBack.bad} />
-      <Display feedbackType={"Neutral"} value={feedBack.neutral} />
-      <Display feedbackType={"All"} value={totalFeedback()} />
-      <Display feedbackType={"Average"} value={getAverage()} />
-      <Display feedbackType={"Positive"} value={`${positivePercentage()} %`} />
+      <StatisticLine feedbackType={"Good"} value={feedBack.good} />
+      <StatisticLine feedbackType={"Bad"} value={feedBack.bad} />
+      <StatisticLine feedbackType={"Neutral"} value={feedBack.neutral} />
+      <StatisticLine feedbackType={"All"} value={totalFeedback()} />
+      <StatisticLine feedbackType={"Average"} value={getAverage()} />
+      <StatisticLine
+        feedbackType={"Positive"}
+        value={`${positivePercentage()} %`}
+      />
     </div>
   );
 };
