@@ -20,6 +20,12 @@ const App = () => {
   const handleNeutralButton = () =>
     setFeedBack({ ...feedBack, neutral: feedBack.neutral + 1 });
 
+  const totalFeedback = () => feedBack.bad + feedBack.good + feedBack.neutral;
+  const getAverage = () =>
+    (feedBack.good * 1 + feedBack.bad * -1 + feedBack.neutral * 0) /
+    totalFeedback();
+  const positivePercentage = () => (feedBack.good / totalFeedback()) * 100 ;
+
   return (
     <div>
       <h1>Give Feedback</h1>
@@ -29,6 +35,9 @@ const App = () => {
       <Display feedbackType={"Good"} value={feedBack.good} />
       <Display feedbackType={"Bad"} value={feedBack.bad} />
       <Display feedbackType={"Neutral"} value={feedBack.neutral} />
+      <Display feedbackType={"All"} value={totalFeedback()} />
+      <Display feedbackType={"Average"} value={getAverage()} />
+      <Display feedbackType={"Positive"} value={`${positivePercentage()} %`} />
     </div>
   );
 };
