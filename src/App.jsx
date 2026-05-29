@@ -17,8 +17,12 @@ const Statistics = ({ feedBack }) => {
     totalFeedback();
   const positivePercentage = () => (feedBack.good / totalFeedback()) * 100;
 
+  if (feedBack.good === 0 && feedBack.bad === 0 && feedBack.neutral === 0)
+    return <p>No feedback given</p>;
+
   return (
     <div>
+      <h1>Statistics</h1>
       <Display feedbackType={"Good"} value={feedBack.good} />
       <Display feedbackType={"Bad"} value={feedBack.bad} />
       <Display feedbackType={"Neutral"} value={feedBack.neutral} />
