@@ -5,9 +5,10 @@ const Button = ({ onClick, text }) => (
 );
 
 const StatisticLine = ({ feedbackType, value }) => (
-  <p>
-    {feedbackType} {value}
-  </p>
+  <tr>
+    <td key={feedbackType}>{feedbackType}</td>
+    <td key={value}>{value}</td>
+  </tr>
 );
 
 const Statistics = ({ feedBack }) => {
@@ -23,15 +24,19 @@ const Statistics = ({ feedBack }) => {
   return (
     <div>
       <h1>Statistics</h1>
-      <StatisticLine feedbackType={"Good"} value={feedBack.good} />
-      <StatisticLine feedbackType={"Bad"} value={feedBack.bad} />
-      <StatisticLine feedbackType={"Neutral"} value={feedBack.neutral} />
-      <StatisticLine feedbackType={"All"} value={totalFeedback()} />
-      <StatisticLine feedbackType={"Average"} value={getAverage()} />
-      <StatisticLine
-        feedbackType={"Positive"}
-        value={`${positivePercentage()} %`}
-      />
+      <table>
+        <tbody>
+          <StatisticLine feedbackType={"Good"} value={feedBack.good} />
+          <StatisticLine feedbackType={"Bad"} value={feedBack.bad} />
+          <StatisticLine feedbackType={"Neutral"} value={feedBack.neutral} />
+          <StatisticLine feedbackType={"All"} value={totalFeedback()} />
+          <StatisticLine feedbackType={"Average"} value={getAverage()} />
+          <StatisticLine
+            feedbackType={"Positive"}
+            value={`${positivePercentage()} %`}
+          />
+        </tbody>
+      </table>
     </div>
   );
 };
